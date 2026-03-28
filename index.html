@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tTBugs</title>
+    <link rel="icon" type="image/png" href="images/Tt.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Bug 1: Lion -->
+        <div class="bug" id="bug-lion">
+            <img src="images/lion1.gif" alt="Lion" draggable="false">
+        </div>
+        <!-- Bug 1 Speech Bubble -->
+        <div class="speech-bubble" id="speech-lion">
+            <span class="speech-text"></span>
+        </div>
+        <!-- Bug 1 Heart -->
+        <div class="heart-overlay" id="heart-lion">
+            <img src="images/Heart.gif" alt="Heart" draggable="false">
+        </div>
+
+        <!-- Bug 2: Chicken -->
+        <div class="bug" id="bug-chicken">
+            <img src="images/chickenA1.gif" alt="Chicken" draggable="false">
+        </div>
+        <!-- Bug 2 Speech Bubble -->
+        <div class="speech-bubble" id="speech-chicken">
+            <span class="speech-text"></span>
+        </div>
+
+        <!-- Event Overlay -->
+        <div class="event-overlay" id="event-overlay">
+            <img id="event-image" src="" alt="" draggable="false">
+            <div id="event-text"></div>
+        </div>
+
+        <!-- House (sleep) -->
+        <div class="house" id="house">
+            <img src="images/House.gif" alt="House" draggable="false">
+        </div>
+
+        <!-- Info panel (bottom-left) -->
+        <div id="info-panel">
+            <div class="info-title">tTBugs</div>
+            <div class="info-days" id="info-days"></div>
+        </div>
+
+        <!-- Meet button -->
+        <button id="btn-talk" title="Cho 2 bạn nói chuyện">💬 Nói đi!</button>
+        <button id="btn-meet" title="Cho 2 bạn gặp nhau">💕 Gặp nhau!</button>
+    </div>
+
+    <script src="data/sentences.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
