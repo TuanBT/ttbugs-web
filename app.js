@@ -120,7 +120,7 @@
             this.el.style.pointerEvents = 'auto';
             this.el.addEventListener('touchstart', (e) => {
                 e.preventDefault();
-                if (STATE.isStand || !this.visible) return;
+                if (STATE.isStand || STATE.busy || !this.visible) return;
                 const t = e.touches[0];
                 STATE.mouseX = t.clientX;
                 STATE.mouseY = t.clientY;
@@ -549,7 +549,7 @@
             // Pick a center point between them
             const centerX = Math.round((this.lion.x + this.chicken.x) / 2);
             const centerY = Math.round((this.lion.y + this.chicken.y) / 2);
-            const offset = Math.round(CONST.bugSize / 2);
+            const offset = Math.floor(CONST.bugSize / 3);
             const lionTargetX = centerX - offset;
             const lionTargetY = centerY;
             const chickenTargetX = centerX + offset;
@@ -568,7 +568,7 @@
             const stepSize = 4;
             this._meetForceCheck = setInterval(() => {
                 const dist = distance(this.lion.x, this.lion.y, this.chicken.x, this.chicken.y);
-                if (dist < CONST.bugSize) {
+                if (dist < CONST.bugSize * 1.5) {
                     clearInterval(this._meetForceCheck);
                     this._meetForceCheck = null;
                     [this.lion, this.chicken].forEach(bug => {
